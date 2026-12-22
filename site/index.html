@@ -659,6 +659,91 @@ main{grid-template-rows:29fr 38fr 10fr 18fr}
 #mat .scenery{position:relative}
 #mat .lingering{position:absolute;left:8px;top:8px;background:#1f412edb;color:#fff4db;font:bold 12px var(--sans);padding:4px 8px;border-radius:4px}
 #mat .scenery button{z-index:2}
+
+/* Move a single printed card from the pile into the event dialog. */
+#modal.dealt[open]{animation:none}
+.flight[popover]{position:fixed;inset:auto;margin:0;padding:0;max-width:none;max-height:none;overflow:visible;border:none;background:none;pointer-events:none;perspective:1050px;filter:drop-shadow(3px 9px 10px #24170660)}
+.flight::backdrop{background:none;pointer-events:none}
+.turnCard{width:100%;height:100%;transform-style:preserve-3d}
+.flight .facecard,.flight .reverse{position:absolute;inset:0;backface-visibility:hidden;border-radius:4%;overflow:hidden}
+.flight .reverse{transform:rotateY(180deg);background:#f8eaca;padding:1.6%}
+.flight .reverse svg{height:100%;width:100%;display:block}
+#pawns .travelling{transform:none!important;z-index:5}
+.travelling span{display:none}
+.mileChip{position:absolute;bottom:calc(var(--size) + 5px);left:0;transform:translateX(-50%);white-space:nowrap;color:#fff4d8;border:1px solid #fff4d8;border-radius:4px;padding:3px 8px;box-shadow:0 2px 6px #29160255;font:700 14px var(--sans)}
+.mileChip.below{bottom:auto;top:15px}
+@media(prefers-reduced-motion:reduce){#modal[open]{animation:none}}
+
+.logTools{margin:19px auto 0;border-top:1px solid var(--rule);padding:11px 0 0}
+.logState{font:italic 14px/1.35 var(--type);color:var(--fir);overflow-wrap:anywhere}
+#content .logTools .studioTools{gap:1px 15px;margin:6px auto 0;display:flex;flex-wrap:wrap}
+#content .logTools .minor{margin:0;padding:4px 0;font-size:14px}
+#modal.logbook .logEntries{max-height:48dvh}
+#modal.logbook{width:min(540px,95vw)}
+.logEntries{text-align:left;overflow-y:auto;max-height:58dvh;margin:16px 0 2px;padding:0 6px;scrollbar-color:#ad9268 transparent}
+.logPage,#content .plainLog{border-top:1px solid var(--rule);padding:12px 4px;margin:0}
+#content .plainLog{font-size:14px;line-height:1.45;color:#655338}
+.logPage summary{position:relative;cursor:pointer;list-style:none;padding-right:24px}
+.logPage summary::-webkit-details-marker{display:none}
+.logPage summary:after{content:'';position:absolute;top:40%;right:5px;width:9px;height:9px;border:solid var(--fir);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.logPage[open] summary:after{transform:rotate(225deg)}
+.logPage summary small{font:700 14px var(--cap);letter-spacing:.1em;color:var(--rust);text-transform:uppercase}
+.logPage summary b{display:block;color:var(--fir);font:700 19px/1.3 var(--type);margin:3px 0}
+.logPage summary span{font-size:14px}
+.logPage dl{margin:11px 0 2px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);font-size:14px;line-height:1.4;background:#fff9e64f;padding:4px 13px 10px;border-left:3px solid var(--fir)}
+.logPage dt,.logPage dd{padding:7px 0 0;margin:0}
+.logPage dt{font-weight:700;color:var(--fir);padding-right:5px}
+.logPage dd{text-align:right;font-weight:700}
+.logPage dd.explain{grid-column:1/-1;text-align:left;font-weight:400;color:#5a4833;padding:2px 0 7px;border-bottom:1px solid #8e765337}
+.logPage dd.explain:last-child{padding-bottom:0;border-bottom:0}
+@media(max-width:520px){#modal.logbook #content{padding:24px 12px 15px}.logPage dl{padding-inline:9px}}
+
+/* Village shops on the mileage strip and the map. */
+.shopIcon{width:1.32em;height:1.24em;flex:none;vertical-align:middle;filter:drop-shadow(0 0 1px #fff3d6)}
+.rstop .shopIcon{width:100%;height:clamp(21px,2.6vh,29px)}
+.station .shopIcon{width:calc(var(--lab)*1.6);height:calc(var(--lab)*1.56);filter:drop-shadow(0 0 2px #fff1cd)}
+.town .shopIcon,#content .shopIcon{margin-right:.28em;vertical-align:-.22em}
+#content .maplist .shopIcon{margin-right:.6em}
+@media(max-width:1050px),(max-height:720px){.rstop .shopIcon{height:17px}}
+@media(max-width:720px){.rstop .shopIcon{height:16px}}
+
+/* Keep the walk button prominent, with cab and camp side by side. */
+#plan .actions.withCab{grid-template-columns:1fr 1.22fr;column-gap:4%}
+#plan .withCab .action{gap:.32em;white-space:nowrap}
+#plan .withCab .walkButton{grid-column:1/-1}
+#plan .cabButton .icon{width:1.55em;height:1.55em}
+#plan .summary .cabButton{margin-inline:auto}
+#modal.cabFare .kicker{padding:0 12px}
+#content .meter{margin:16px 0 10px;padding:12px 8px;display:grid;grid-template-columns:1fr 1fr 1fr;
+ background:var(--grain),var(--fir);color:var(--paper);border:1px solid var(--ink);border-radius:5px;
+ box-shadow:inset 0 0 0 3px var(--fir),inset 0 0 0 4px #f4e7c86b}
+.meter div+div{border-left:1px solid #e6d4a669}
+.meter small{display:block;font:14px var(--cap);letter-spacing:.08em;text-transform:uppercase}
+.meter b{font:700 22px var(--type);font-variant-numeric:tabular-nums}
+#content .cabWarning{color:var(--rust);font-weight:bold}
+@media(max-width:970px),(min-width:971px) and (max-width:1190px) and (max-aspect-ratio:1.26){
+ #plan .actions.withCab{grid-template-columns:1.5fr .86fr 1.13fr;column-gap:2%}
+ #plan .withCab .walkButton{grid-column:auto}
+}
+@media(max-width:385px),(min-width:971px) and (max-width:1100px){
+ #plan .withCab .action{font-size:14px;gap:3px}
+ #plan .withCab .stopButton .icon{display:none}
+}
+
+.cabRoute{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:8px;margin:17px 0}
+.cabRoute button,.cabFare select{background:#fff5da;border:1px solid #977546;border-radius:4px;color:var(--ink);height:44px;font:700 16px var(--type)}
+.cabRoute button{font-size:23px}
+.cabRoute button:disabled{opacity:.42}
+.cabFare select{width:100%;padding:0 6px;text-align:center;cursor:pointer}
+.cabFare label{display:block;font:700 14px var(--sans);margin:14px auto 6px}
+.cabFare .fact{gap:12px}
+#content .cabWarning{margin-bottom:0}
+@media(max-width:415px){#modal.cabFare #content{padding:26px 17px 15px}.cabFare select{font-size:14px}.cabFare .fact{font-size:13px}}
+
+#plan{container-type:inline-size}
+@container(max-width:244px){
+ #plan .withCab .stopButton .icon{display:none}
+}
 </style>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -691,6 +776,7 @@ const icons={
 sun:'<circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6L20 20M4 20l2.2-2.2M17.8 6.2L20 4"/>',
 book:'<path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/>',
 menu:'<path d="M3 5h18M3 12h18M3 19h18"/>',
+cab:'<path d="M2 17v-6l3-1 2-4h8l3 5 3 1 1 2v3h-2M9 17h6M2 17h2M6 11h12M11 6v5M10 4h3"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="17.5" cy="17" r="2.5"/>',
 home:'<path d="m2 11 10-8 10 8M5 9v12h14V9M10 21v-7h4v7"/>',
 pin:'<path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>',
 bag:'<path d="M5 10a7 7 0 0 1 14 0v9q0 3-3 3H8q-3 0-3-3ZM9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M5 13H2v6h3m14-6h3v6h-3M8 13h8v6H8zM9 9h6"/>',
@@ -729,9 +815,10 @@ const effort=p=>region(p.m)[2]+pack(p)-2*p.kit.filter(k=>[64,55].includes(k)).le
 const dragCost=()=>coop()?Math.min(2,Math.max(0,Math.floor((Math.max(...live().map(p=>p.f))-40)/20))):0
 const leash=p=>coop()?18+Math.min(...players.map(r=>r.m))-p.m:96
 function limit(p){
- if(p.forced||p.f>=100||p.done||p.leg>maxlegs(p))return 0
- let n=Math.max(0,Math.min(8-dragCost(),96-p.m,leash(p)))
- while(coop()&&n&&p.f+cost(n,p)>=100)n--
+ if(p.f>=100||p.done||p.leg>maxlegs(p))return 0
+ const n=Math.max(0,Math.min(8-dragCost(),96-p.m,leash(p)))
+ // Only the known pace cost counts here. The event is still face down.
+ for(let i=1;i<=n;i++)if(p.f+cost(i,p)>=100)return coop()?i-1:i
  return n
 }
 const shopHere=p=>['Start','Village','Finish'].includes(what(p.m)),cashText=n=>S.money?'£'+n:'Free',afford=(p,v)=>!S.money||p.cash>=v,bill=(p,v)=>{if(S.money)p.cash=Math.max(0,p.cash-v)}
@@ -743,11 +830,17 @@ function options(p,m=p.m){
  a.push(['Bivvy',30,0])
  return a
 }
+const cabRate=50
+function cabLimit(p){
+ if(!S.money||S.phase!=='walk'||S.event||p.done||p.f>=100||p.leg>maxlegs(p)||p.sleepIn)return 0
+ return Math.max(0,Math.min(Math.floor(p.cash/cabRate),leash(p),96-p.m))
+}
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const newDeck=t=>shuffle(physical.filter(x=>x[0]==t).map(x=>x[1]))
 function draw(t){if(!S.piles[t].length&&t)S.piles[t]=newDeck(t);return S.piles[t].pop()}
 function recycle(k){if(k)S.piles[0].splice(Math.floor(Math.random()*(S.piles[0].length+1)),0,k)}
-const canTake=(p,k)=>p.kit.length<8&&(!p.kit.includes(k)||D[0][k].uses>0)
+const packBlock=(p,k)=>p.kit.length>=8?'Pack full (8/8)':p.kit.includes(k)&&!D[0][k].uses?'Already packed':''
+const canTake=(p,k)=>!packBlock(p,k)
 function take(p,k,u=D[0][k].uses){p.kit.push(k);p.uses.push(u)}
 function remove(p,i){p.uses.splice(i,1);return p.kit.splice(i,1)[0]}
 function spend(p,i){if(--p.uses[i]===0)recycle(remove(p,i))}
@@ -757,11 +850,125 @@ const walkers=['Ailsa','Brodie','Iona','Fraser'],colours=['#ab4324','#235577','#
 function fresh(m,n,money=true){
  return {version:1,mode:m,turn:0,day:1,money,phase:'draft',piles:[0,1,2].map(newDeck),log:[],players:walkers.slice(0,n).map((name,id)=>({name,id,color:colours[id],m:0,leg:1,f:0,cash:260,mem:0,done:false,kit:[],uses:[],flat:0,next:0,van:0,drink:0,extra:0}))}
 }
-function adopt(s){S=s;players=s.players;turn=s.turn;log=s.log;mode=s.mode;ended=S.phase=='end';pace=4}
+function adopt(s){
+ S=s;players=s.players;turn=s.turn;log=s.log;mode=s.mode;ended=S.phase=='end';pace=4
+ // Older journeys may already be partway through a compulsory rest day.
+ for(const p of players){
+  if(p.skipDay)p.recoveryDay=p.skipDay
+  if(p.forced&&!p.done){
+   p.f=20;p.leg=3;p.sleepIn=S.phase==='morning'?2:0
+  }
+  delete p.skipDay;delete p.forced
+ }
+}
 const keySave='whw.ramblers.1'
-function save(){S.turn=turn;if(S.phase=='home')return;try{localStorage.setItem(keySave,JSON.stringify(S))}catch{S.noSave=true}}
 function loadGame(){try{const a=JSON.parse(localStorage.getItem(keySave));if(a?.version===1)return a}catch{}}
 const printOrder=[0,1,2].flatMap(t=>{const a=physical.filter(([u])=>u===t);while(a.length%9)a.push(null);return a})
+// The browser save remains the resumable game. This separate, portable journal
+// contains only playtest information (never deck order or local file paths).
+const localWalk=location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname)
+const canPickLogs=typeof window.showDirectoryPicker==='function'&&window.isSecureContext&&window.top===window
+let logFolder=null,logQueue=Promise.resolve(),logWarning='',logPending=0,downloadAttempt=''
+const logKey=keySave+'.autoDownload'
+let autoDownload=localWalk
+try{autoDownload=localWalk&&localStorage.getItem(logKey)!=='off'}catch{}
+function assignJournal(s){
+ if(!/^\d{8}-\d{6}-[a-f0-9]{12}$/.test(s.logID||'')){
+  const utc=new Date().toISOString().slice(0,19).replace(/[-:]/g,'').replace('T','-')
+  const suffix=Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>n.toString(16).padStart(2,'0')).join('')
+  s.logID=utc+'-'+suffix
+ }
+ return 'WHW-'+s.logID+'-'+modes[s.mode]+'.json'
+}
+function trailFile(s){
+ const name=assignJournal(s)
+ const data={format:'WHW trail log',version:1,journey:s.logID,startedUTC:s.startedUTC||null,
+  updatedUTC:new Date().toISOString(),mode:modes[s.mode],budget:s.money,day:s.day,
+  phase:s.phase,result:s.result||null,
+  pending:s.event?{walker:s.players[s.turn].name,card:D[s.event.t][s.event.k].n,
+   selectedMiles:s.event.start?.selected,paceCost:s.event.fee}:null,
+  walkers:s.players.map(p=>({
+   name:p.name,mile:p.m,fatigue:p.f,memories:p.mem,money:s.money?p.cash:null,
+   arrivedDay:p.arrived||null,packKg:weight(p),equipment:p.kit.map((k,i)=>({
+    name:nm(k),usesLeft:D[0][k].uses?p.uses[i]:null
+   }))
+  })),entries:s.log}
+ return {name,json:JSON.stringify(data,null,2)+'\n'}
+}
+function downloadLog(s=S){
+ if(!s?.log?.length)return
+ const {name,json}=trailFile(s)
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([json],{type:'application/json'}))
+ link.download=name
+ document.body.append(link)
+ try{link.click();downloadAttempt=s.logID}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)}
+ refreshLogTools()
+}
+function logStatus(){
+ if(logWarning)return logWarning
+ if(logFolder)return (logPending?'Saving to ':'Log folder · ')+logFolder.name
+ if(downloadAttempt&&downloadAttempt===S.logID)return 'Download requested · check your downloads.'
+ return autoDownload?'JSON log downloads at the end of each journey.':'Download a JSON log at any time.'
+}
+function logControls(){
+ const home=S.phase==='home',available=home?loadGame():S
+ const actions=[]
+ if(available?.log?.length)actions.push(minor(home?'downloadLog(loadGame())':'downloadLog()',home?'Download saved log':'Download log'))
+ if(canPickLogs)actions.push(minor(logFolder?'stopLogFolder()':'chooseLogFolder()',logFolder?'Disconnect folder':'Choose log folder'))
+ if(localWalk&&!logFolder)actions.push(minor('toggleLogDownload()',autoDownload?'Turn off auto-download':'Turn on auto-download'))
+ if(!actions.length)return ''
+ return '<div class="logTools"><div class="logState" role="status">'+safeLog(logStatus())+'</div>'+
+  bar(...actions)+'</div>'
+}
+function logPanel(){return '<div id="logControls">'+logControls()+'</div>'}
+function refreshLogTools(){if($('logControls'))$('logControls').innerHTML=logControls()}
+function toggleLogDownload(){
+ autoDownload=!autoDownload
+ try{localStorage.setItem(logKey,autoDownload?'on':'off')}catch{}
+ downloadAttempt='';logWarning='';refreshLogTools()
+}
+function stopLogFolder(){
+ logFolder=null;logWarning='';downloadAttempt='';refreshLogTools()
+}
+async function chooseLogFolder(){
+ try{
+  logFolder=await window.showDirectoryPicker({id:'whw-trail-logs',mode:'readwrite'})
+  logWarning='';downloadAttempt=''
+  if(S.phase!=='home')queueTrailFile(S)
+ }catch(err){
+  if(err.name!=='AbortError')logWarning='Folder unavailable. You can still download the log.'
+ }
+ refreshLogTools()
+}
+function queueTrailFile(s){
+ if(!logFolder||!s.log.length)return
+ // Freeze the snapshot before queuing. A slow write must never put an earlier
+ // turn over a later one, even if a new game has already started.
+ const dir=logFolder,{name,json}=trailFile(s),final=s.phase==='end'
+ logPending++
+ refreshLogTools()
+ logQueue=logQueue.then(async()=>{
+  const handle=await dir.getFileHandle(name,{create:true})
+  const stream=await handle.createWritable()
+  try{await stream.write(json);await stream.close()}
+  catch(err){try{await stream.abort()}catch{}throw err}
+ }).catch(()=>{
+  if(logFolder===dir){
+   logFolder=null
+   logWarning='Folder save failed. Reconnect or download your log.'
+   notify(logWarning)
+  }
+  if(final&&autoDownload&&downloadAttempt!==s.logID)downloadLog(s)
+ }).finally(()=>{logPending--;refreshLogTools()})
+}
+function save(){
+ S.turn=turn
+ if(S.phase==='home')return
+ assignJournal(S)
+ try{delete S.noSave;localStorage.setItem(keySave,JSON.stringify(S))}catch{S.noSave=true}
+ queueTrailFile(S)
+}
 $('nav').innerHTML=btn("journal()",ic('book')+'Logbook','')+btn("menu()",ic('menu'),'','aria-label="Game menu" title="Game menu"')
 $('compass').innerHTML='<svg viewBox="0 0 120 126"><g transform="translate(60 65)" stroke="#403826" stroke-width="1" fill="none"><circle r="39" fill="#f3e4beaa"/><circle r="34"/><circle r="36" stroke-dasharray=".8 3.91" stroke-width="3"/>'+Array.from({length:8},(_,i)=>'<g transform="rotate('+45*i+') scale('+(i%2?.58:1)+')"><path d="M0 -46L7 0H-7Z" fill="#f9edcc"/><path d="M0 -46V0H-7Z" fill="'+(!i?'#963818':'#3e3524')+'"/></g>').join('')+'<circle r="5" fill="#bc8c43"/></g><g font-family="Lora" font-weight="bold" font-size="13" text-anchor="middle" fill="#372f21"><text x="60" y="15">N</text><text x="60" y="124">S</text><text x="9" y="70">W</text><text x="112" y="70">E</text></g></svg>'
 $('zoom').innerHTML=[['zoomBy(1.52)','plus','Zoom in'],['zoomBy(1/1.52)','minus','Zoom out'],['follow()','centre','Centre on walker']].map(([fn,i,t])=>btn(fn,ic(i),'key','title="'+t+'" aria-label="'+t+'"')).join('')
@@ -772,6 +979,14 @@ function deck(n){
 $('decks').innerHTML=deck(0)+deck(1)
 let cx,cy,z,drag=null,move=false,freeze=false
 const groupNow=()=>mode?players:[me()]
+// A striped awning stays distinct from a hostel at ruler size.
+const hasShop=m=>m<96&&shopHere({m})
+const shopIcon='<svg class="shopIcon" viewBox="0 0 28 26" role="img" aria-label="Village shop" stroke="#432e1d" stroke-width="1.45" stroke-linejoin="round">'+
+ '<path fill="#f3d9a8" d="M4 10h20v13H4z"/><path fill="#31443a" d="M7 14h7v5H7zm10 0h4v9h-4z"/>'+
+ '<path fill="#fef0ce" d="M2 9l3-6h18l3 6v1q-2.4 4-4.8 0-2.4 4-4.8 0-2.4 4-4.8 0-2.4 4-4.8 0Q4.4 14 2 10Z"/>'+
+ '<path fill="#ad4324" stroke="none" d="M2.8 9.2 5.5 3.7H9L6.5 10q-2 2.4-3.7 0zm9.5-5.5h3.4l.5 6.3q-2.2 2.5-4.4 0zM19 3.7h3.5l2.7 5.5v.8q-1.7 2.4-3.7 0Z"/>'+
+ '<path d="M2 9h24M2 23h24" stroke-width="1.1"/></svg>'
+const shopMark=m=>hasShop(m)?shopIcon:''
 function trailBar(){
  const p=me(),r=$('ruler'),marks=places.filter(([m])=>!m||m===96||options(p,m).some(o=>o[2]>0))
  const left=m=>(m/96*100)+'%',span=r.clientWidth,mobile=innerWidth<=720,ww=mobile?49:innerWidth<=1050?87:Math.min(126,Math.max(92,innerWidth*.075))
@@ -781,10 +996,10 @@ function trailBar(){
  for(let i=0;i<group.length;i++)loc[i]=Math.max(ww/2,i?loc[i-1]+ww+3:0,loc[i])
  for(let i=loc.length-1;i>=0;i--)loc[i]=Math.min(loc[i],i===loc.length-1?span-ww/2:loc[i+1]-ww-3)
  let stops=marks.map(([m,n,s])=>{
- let tip=n+' · '+m+' mi'+(!m||m===96?'':' · '+options(p,m).filter(x=>x[2]).map(a=>a[0]+' '+cashText(a[2])).join(' / '))
+ let tip=n+' · '+m+' mi'+(hasShop(m)?' · Shop':'')+(!m||m===96?'':' · '+options(p,m).filter(x=>x[2]).map(a=>a[0]+' '+cashText(a[2])).join(' / '))
  let offset=([24,61].includes(m)?-1:[27,64].includes(m)?1:0)*Math.max(0,(17-span*3/96)/2);
  if(span<375&&m===19)offset=-3;
- if(span<375&&m===34)offset=1;return btn((m===0||m===96)?'onMap('+m+')':'place('+m+')',(!m||m===96?'<strong>'+(!m?'0':'96')+'</strong>':img('way'+s)+'<b>'+m+'</b>'),'rstop '+(offset?'tight ':'')+(!m||m===96?'endmark ':'')+(s==16?'both':''),'style="--offset:'+offset+'px;left:'+left(m)+'" title="'+tip+'" aria-label="'+tip+'"')
+ if(span<375&&m===34)offset=1;return btn((m===0||m===96)?'onMap('+m+')':'place('+m+')',(m===96?'<strong>96</strong>':(hasShop(m)?shopIcon:img('way'+s))+'<b>'+m+'</b>'),'rstop '+(offset?'tight ':'')+(!m||m===96?'endmark ':'')+(s==16?'both':''),'style="--offset:'+offset+'px;left:'+left(m)+'" title="'+tip+'" aria-label="'+tip+'"')
  }).join('')
  let tags=group.map((a,i)=>{
  let x=a.m*span/96,col=a.color,ttl=a.name+' · Mile '+a.m+' · '+(96-a.m)+' mi left'
@@ -835,8 +1050,8 @@ function overviewLabels(X,Y,w,h,to){
   let end=mi===96||mi===0,goal=!ended&&mi===to
   let b=document.createElement('button')
   b.className='spot station'+(end?' terminus':'')+(goal?' chosen':'');b.dataset.mi=mi
-  b.title=name+' · Mile '+mi+' · '+what(mi);b.onclick=()=>place(mi)
-  b.innerHTML=(end?'':img('way'+sym))+'<span>'+name+'</span>'
+  b.title=name+' · Mile '+mi+' · '+what(mi)+(hasShop(mi)?' · Shop':'');b.onclick=()=>place(mi)
+  b.innerHTML=(hasShop(mi)?shopIcon:end?'':img('way'+sym))+'<span>'+name+'</span>'
   stage.append(b)
   let best=null,low=Infinity
   const side=[0,7,19,24,38,61,75,81,88].includes(mi)?-1:1
@@ -918,7 +1133,7 @@ function mapDraw(){
   let goal=mi==to&&!ended;if(goal&&X(x)<w*.72)left=false; if(mi==34&&players.some(p=>p.m==33))left=true
   const conflict=players.some(p=>Math.abs(p.m-mi)*s*20<26)
   if(conflict)left=players.some(p=>p.m==mi&&(p.id!=1||p.id==turn));if(mi==38&&Y(y)<118)left=false; if(w<630&&Y(y)>h*.72&&X(x)>w*.55&&!conflict)left=true
-  labels+='<div data-mi="'+mi+'" class="spot '+(goal?'target ':'')+(left?'left':'')+'" style="'+pos(mi)+'"><button class="town" style="'+(conflict?(left?'right:40px':'left:42px'):'')+'" onclick="place('+mi+')">'+img('way'+symbol)+'<div><strong>'+name+'</strong><small>Mile '+mi+' · '+what(mi)+'</small></div></button></div>'
+  labels+='<div data-mi="'+mi+'" class="spot '+(goal?'target ':'')+(left?'left':'')+'" style="'+pos(mi)+'"><button class="town" style="'+(conflict?(left?'right:40px':'left:42px'):'')+'" onclick="place('+mi+')">'+img('way'+symbol)+'<div><strong>'+shopMark(mi)+name+'</strong><small>Mile '+mi+' · '+what(mi)+(hasShop(mi)?' · Shop':'')+'</small></div></button></div>'
  }
  if(z>.72)labels+='<div class="water" style="left:'+X(z>1.3?831:819)+'px;top:'+Y(1515)+'px">Loch Lomond</div>'
  $('labels').innerHTML=labels
@@ -998,11 +1213,12 @@ window.addEventListener('pointerup',endDrag)
 window.addEventListener('pointercancel',endDrag)
 $('view').onwheel=e=>{if(innerWidth<820&&!e.ctrlKey)return;e.preventDefault();const r=$('view').getBoundingClientRect();zoomBy(e.deltaY<0?1.23:1/1.23,e.clientX-r.left,e.clientY-r.top)}
 window.addEventListener('resize',()=>{if(players){trailBar();mapDraw()}})
-function closeBox(){$('modal').close()}
+function closeBox(){finishDraw?.();$('modal').close()}
 
 var noticeTimer; let locked=false;
 function notify(s){clearTimeout(noticeTimer);$('toast').innerText=s;$('toast').className='show';noticeTimer=setTimeout(()=>$('toast').className='',2100)}
 function box(k,title,html,kind='',lock=false){
+ finishDraw?.()
  const el=$('modal');locked=lock;el.className='paper '+kind
  el.style.setProperty('--tone',k.startsWith('Night')?'#244258':'#93391d')
  $('content').innerHTML=(lock?'':btn('closeBox()',ic('close'),'cross','aria-label="Close"'))+'<div class="kicker">'+k+'</div><h2>'+title+'</h2>'+html
@@ -1015,10 +1231,10 @@ function personRow(p){return btn('walker('+p.id+')',img('p'+p.id)+'<div><strong>
 function party(){box('Day '+S.day+' · Local table','Walkers','<p>Choose a walker to inspect their pack.</p>'+groupNow().map(personRow).join('')+ok())}
 function walker(i){let p=players[i];box('Walker · Mile '+p.m,p.name,face(p)+fact('Fatigue',p.f+' / 100')+fact('Money · Memories','£'+p.cash+' · '+p.mem)+fact('Pack weight',weight(p).toFixed(1)+' kg')+'<div class="cards">'+p.kit.map((k,j)=>smallCard(k,j,p)).join('')+'</div>'+btn('onMap('+p.m+')',ic('centre')+' Find on map')+btn('party()','All walkers','minor'))}
 function onMap(m){closeBox();whole=false;[cx,cy]=coord(m);z=1;mapDraw();notify((way(m)?.[1]||'Trail')+' · Mile '+m)}
-function allPlaces(){box('Milngavie to Fort William','The whole Way','<p>Choose a place to find it on the board.</p><div class="maplist">'+places.map(([mi,n])=>btn('onMap('+mi+')',n+'<small>'+mi+' mi</small>','')).join('')+'</div>'+btn('follow();closeBox()','Return to '+me().name))}
+function allPlaces(){box('Milngavie to Fort William','The whole Way','<p>Choose a stop to find it on the map. '+shopIcon+' marks a shop.</p><div class="maplist">'+places.map(([mi,n])=>btn('onMap('+mi+')',n+'<small>'+shopMark(mi)+mi+' mi</small>','')).join('')+'</div>'+btn('follow();closeBox()','Return to '+me().name))}
 function place(m){
  let p=me(),d=m-p.m,where=what(m),bed=options(p,m).filter(o=>o[2]>0)
- box('Mile '+m+' · '+where,way(m)[1],pic('way'+way(m)[2])+fact('From '+p.name,d==0?'Here':Math.abs(d)+' mi '+(d<0?'behind':'ahead'))+fact('Terrain',region(m)[1])+(bed.length?bed.map(([t,r,c])=>fact(t,cashText(c)+' · '+r+' rest')).join(''):'<p>There are no paid beds or pitches here.</p>')+((ended||S.phase!='walk')?ok():d==0?btn("rest()","Stop here"):d>0&&d<=limit(p)?btn('pick('+d+');closeBox()','Set pace · '+d+(d==1?' mile':' miles')):ok()))
+ box('Mile '+m+' · '+where+(hasShop(m)?' · Shop':''),shopMark(m)+way(m)[1],pic('way'+way(m)[2])+fact('From '+p.name,d==0?'Here':Math.abs(d)+' mi '+(d<0?'behind':'ahead'))+fact('Terrain',region(m)[1])+(bed.length?bed.map(([t,r,c])=>fact(t,cashText(c)+' · '+r+' rest')).join(''):'<p>There are no paid beds or pitches here.</p>')+((ended||S.phase!='walk')?ok():d==0?btn("rest()","Stop here"):d>0&&d<=limit(p)?btn('pick('+d+');closeBox()','Set pace · '+d+(d==1?' mile':' miles')):ok()))
 }
 window.addEventListener('keydown',e=>{if($('modal').open||ended||freeze)return;if(/^[1-8]$/.test(e.key))pick(+e.key);if(e.key=='ArrowLeft')pick(Math.max(1,pace-1));if(e.key=='ArrowRight')pick(Math.min(8,pace+1))})
 const layers=[],relief=document.createElement('canvas');
@@ -1419,38 +1635,324 @@ function render(){
  trailBar()
  $('clock').innerHTML='<span>'+ic('sun')+'Day '+S.day+' <small>of 7</small></span><i></i><span>Leg '+Math.min(p.leg,maxlegs(p))+' <small>of '+maxlegs(p)+'</small><div class="pips">'+Array.from({length:maxlegs(p)},(_,i)=>'<b class="'+(i<p.leg-1?'done':i==p.leg-1?'now':'')+'"></b>').join('')+'</div></span>'
  $('cartouche').innerHTML='<h2>'+r[1]+'</h2><small>Terrain +'+r[2]+' &nbsp; · &nbsp; Miles '+({0:'0–12',12:'12–19',19:'19–34',34:'34–47',47:'47–61',61:'61–75',75:'75–81',81:'81–90',90:'90–96'})[r[0]]+'</small>'
- $('mat').innerHTML='<div class="scenery">'+(S.phase==='walk'&&(p.flat||p.drink||p.van)?'<small class="lingering">'+[p.flat?signed(p.flat)+' / leg':'',p.van?'−4 kg':'',p.drink?'−1 mi × '+p.drink:''].filter(Boolean).join(' · ')+'</small>':'')+btn('party()',ic('group')+(mode?' Walkers · '+players.length+'':' Walker · 1'),'')+'</div><div class="identity row">'+btn('walker('+turn+')',img('p'+turn),'portrait','aria-label="Inspect active walker"')+'<div><h2>'+p.name+'</h2><small>Mile '+p.m+' of 96</small></div><div class="stat first" title="Money">'+ic('coin')+cashText(p.cash)+'</div><div class="stat" title="Memories">'+ic('memory')+p.mem+'</div></div><div class="fat">'+row('<span>Fatigue &nbsp; '+p.f+' / 100</span>','<em>'+((ended||S.phase!='walk')?'':signed(cost(n))+' → '+q+(q>=100?' · Exhaustion':''))+'</em>')+'<div class="bar"><b style="width:'+p.f+'%;--full:'+10000/Math.max(1,p.f)+'%"></b><i style="left:'+p.f+'%;width:'+((ended||S.phase!='walk')?0:Math.min(100-p.f,cost(n)))+'%"></i></div></div>'
+ $('mat').innerHTML='<div class="scenery">'+(S.phase==='walk'&&(p.flat||p.drink||p.van)?'<small class="lingering">'+[p.flat?signed(p.flat)+' / leg':'',p.van?'−4 kg':'',p.drink?'−1 mi × '+p.drink:''].filter(Boolean).join(' · ')+'</small>':'')+btn('party()',ic('group')+(mode?' Walkers · '+players.length+'':' Walker · 1'),'')+'</div><div class="identity row">'+btn('walker('+turn+')',img('p'+turn),'portrait','aria-label="Inspect active walker"')+'<div><h2>'+p.name+'</h2><small>Mile '+p.m+' of 96</small></div><div class="stat first" title="Money">'+ic('coin')+cashText(p.cash)+'</div><div class="stat" title="Memories">'+ic('memory')+p.mem+'</div></div><div class="fat">'+row('<span>Fatigue &nbsp; '+p.f+' / 100</span>','<em>'+((ended||S.phase!='walk')?'':signed(cost(n))+' → '+Math.min(q,100)+(q>=100?' · Exhaustion':''))+'</em>')+'<div class="bar"><b style="width:'+p.f+'%;--full:'+10000/Math.max(1,p.f)+'%"></b><i style="left:'+p.f+'%;width:'+((ended||S.phase!='walk')?0:Math.min(100-p.f,cost(n)))+'%"></i></div></div>'
  $('kit').innerHTML='<div class="btitle">'+ic('bag')+'Backpack<i></i><small>'+weight(p).toFixed(1)+' kg</small>'+btn('packing()',shopHere(p)?'Pack & shop '+ic('arrow'):'Manage '+ic('arrow'),'designlink')+'</div><div class="cards">'+p.kit.map((k,i)=>smallCard(k,i)).join('')+'</div>'
- const cap=limit(p),phase=S.phase
+ const cap=limit(p),phase=S.phase,cab=cabLimit(p)
+ const cabButton=cab?btn('cabBox()',ic('cab')+' Cab','action alt cabButton','title="Ring for a Motor Cab · £50 per mile"'):''
  if(phase!='walk'||!cap){
- const caption={home:'Milngavie',draft:'Choose your kit',morning:'Morning in camp',event:'Day event',trade:'Evening trade',night:'Under the stars',summary:'Day '+S.day+' complete',end:'Journey complete',walk:leash(p)<=0?'Wait for the party':'Time to stop'}
- $('plan').innerHTML='<div style="grid-row:1/5;align-self:center" class="summary"><h2>'+caption[phase]+'</h2>'+(phase=='walk'?(leash(p)<=0&&p.leg<=maxlegs(p)?btn('sit()','Sit out this leg'):'')+btn('rest()','Choose where to sleep','action alt'):btn('showPhase()','Continue '+ic('arrow')))+'</div>'
+ const caption={home:'Milngavie',draft:'Choose your kit',morning:'Morning in camp',event:'Day event',trade:'Evening trade',night:'Under the stars',summary:'Day '+S.day+' complete',end:'Journey complete',walk:cab?'Too tired to walk':leash(p)<=0?'Wait for the party':'Time to stop'}
+ $('plan').innerHTML='<div style="grid-row:1/5;align-self:center" class="summary"><h2>'+caption[phase]+'</h2>'+cabButton+(phase=='walk'?(leash(p)<=0&&p.leg<=maxlegs(p)?btn('sit()','Sit out this leg'):'')+btn('rest()','Choose where to sleep','action alt'):btn('showPhase()','Continue '+ic('arrow')))+'</div>'
  }else{
- $('plan').innerHTML=row('<h2>Choose your pace</h2>',btn('effortBox()','Effort '+signed(effort(p))+' '+ic('info'),'minor'))+'<div id="numbers">'+Array.from({length:8},(_,i)=>btn('pick('+(i+1)+')',(i+1)+'<small>+'+cost(i+1)+'</small>',(n==i+1?'picked':p.f+cost(i+1)>=100?'hot':''),(i>=cap?'disabled ':'')+'title="'+(i+1)+' mi · +'+cost(i+1)+' fatigue" aria-pressed="'+(n==i+1)+'"')).join('')+'</div>'+row('<span>'+ic('pin')+placeName+(way(dest)?' · '+dest+' mi':'')+'</span>','<span>'+ic(['Hostel','Village'].includes(what(dest))?'home':'tent')+(what(dest)!='Wilderness'?what(dest):(p.kit.includes(7)||p.kit.includes(13))?'Wild camp':'Bivvy')+'</span>','forecast')+'<div class="actions">'+btn('commit()',ic('walk')+' Walk '+n+(n==1?' mile':' miles'))+btn('rest()',ic('tent')+' Stop here','action alt')+'</div>'
+ $('plan').innerHTML=row('<h2>Choose your pace</h2>',btn('effortBox()','Effort '+signed(effort(p))+' '+ic('info'),'minor'))+'<div id="numbers">'+Array.from({length:8},(_,i)=>btn('pick('+(i+1)+')',(i+1)+'<small>+'+cost(i+1)+'</small>',(n==i+1?'picked':p.f+cost(i+1)>=100?'hot':''),(i>=cap?'disabled ':'')+'title="'+(i+1)+' mi · +'+cost(i+1)+' fatigue" aria-pressed="'+(n==i+1)+'"')).join('')+'</div>'+row('<span>'+ic('pin')+placeName+(way(dest)?' · '+dest+' mi':'')+'</span>','<span>'+(hasShop(dest)?shopIcon:ic(what(dest)==='Hostel'?'home':'tent'))+(what(dest)==='Village'?'Village + shop':what(dest)!='Wilderness'?what(dest):(p.kit.includes(7)||p.kit.includes(13))?'Wild camp':'Bivvy')+'</span>','forecast')+'<div class="actions'+(cab?' withCab':'')+'">'+
+  btn('commit()',ic('walk')+' Walk '+n+(n==1?' mile':' miles'),'action walkButton')+cabButton+
+  btn('rest()',ic('tent')+' Stop here','action alt stopButton')+'</div>'
  }
  mapDraw()
 }
 function pick(n){if(ended||S.phase!="walk"||n>limit(me())||n<1)return;pace=n;let [x,y]=coord(me().m+n),v=$('view'),scale=v.clientHeight/366*z;if(!whole&&(Math.abs(x-cx)*scale>v.clientWidth*.4||Math.abs(y-cy)*scale>v.clientHeight*.44))focusMap();render()}
+// The game decides and saves the outcome immediately. Only the presentation waits.
+const motionOK=()=>!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+let finishDraw=null,finishWalk=null
+
+function dealAnimation(t){
+ const modal=$('modal'),card=modal.querySelector('.inspect .facecard'),deck=$('decks').children[t-1]
+ if(!motionOK()||!modal.open||!card||!deck||!card.animate||!HTMLElement.prototype.showPopover)return
+ const layer=document.createElement('div')
+ layer.popover='manual'
+ layer.className='flight'
+ layer.setAttribute('aria-hidden','true')
+ layer.innerHTML='<div class="turnCard"><div class="reverse">'+backSVG(t)+'</div></div>'
+ const flip=layer.firstChild
+ flip.append(card.cloneNode(true))
+ document.body.append(layer)
+ // Suppress the ordinary dialog entrance while measuring its final card slot.
+ modal.classList.add('dealt')
+ const a=deck.getBoundingClientRect(),b=card.getBoundingClientRect()
+ const dx=a.left+a.width/2-b.left-b.width/2
+ const dy=clamp(a.top+a.height/2,0,innerHeight)-b.top-b.height/2
+ const angle=t===1?-6:5,scale=deck.offsetWidth/b.width
+ Object.assign(layer.style,{top:b.top+'px',left:b.left+'px',width:b.width+'px',height:b.height+'px'})
+ layer.showPopover()
+ card.style.visibility='hidden'
+ $('content').inert=true
+ const duration=560
+ const flight=layer.animate([
+  {transform:`translate(${dx}px,${dy}px) rotate(${angle}deg) scale(${scale})`},
+  {offset:.3,transform:`translate(${dx*.72}px,${dy*.72-24}px) rotate(${angle*1.6}deg) scale(${scale+.25})`},
+  {offset:.83,transform:'translate(0,-6px) rotate(-1deg) scale(1.025)'},
+  {transform:'translate(0,0) rotate(0deg) scale(1)'}
+ ],{duration,easing:'ease-in-out'})
+ flip.animate([{transform:'rotateY(180deg)'},{offset:.22,transform:'rotateY(180deg)'},
+  {transform:'rotateY(0deg)',offset:.86},{transform:'rotateY(0deg)'}],{duration,fill:'both'})
+ const paper=modal.animate([{opacity:0},{opacity:0,offset:.46},{opacity:1}],{duration})
+ function done(){
+  if(finishDraw!==done)return
+  finishDraw=null
+  layer.remove()
+  paper.cancel()
+  card.style.visibility=''
+  $('content').inert=false
+ }
+ finishDraw=done
+ flight.onfinish=flight.oncancel=done
+}
+
+function walkAnimation(p,d){
+ if(!d||!motionOK()||!$('modal').open)return
+ closeBox()
+ const view=$('view'),w=view.clientWidth,h=view.clientHeight
+ if(!w||!h)return
+ const box=view.getBoundingClientRect()
+ if(box.top<0||box.bottom>innerHeight)view.scrollIntoView({block:'center',behavior:'instant'})
+ const start=p.m,route=points.slice(indexAt(start),indexAt(start+d)+1)
+ // Keep the entire walk in frame if the player zoomed in or panned away.
+ const previousZoom=z
+ if(!whole){
+  const xs=route.map(a=>a[0]),ys=route.map(a=>a[1])
+  const x1=Math.min(...xs),x2=Math.max(...xs),y1=Math.min(...ys),y2=Math.max(...ys)
+  z=Math.min(z,366*w*.69/h/(x2-x1),366*.58/(y2-y1))
+  cx=(x1+x2)/2;cy=(y1+y2)/2-30/z
+ }
+ pace=d
+ mapDraw()
+ const pawn=view.querySelector('.person.mine')
+ if(!pawn){z=previousZoom;return}
+ const scale=h*z/366,origin=coord(start),offset=pawn.getBoundingClientRect().left-view.getBoundingClientRect().left-((origin[0]-cx)*scale+w/2)
+ const chip=document.createElement('strong')
+ chip.className='mileChip'
+ chip.style.background=p.color
+ pawn.append(chip)
+ pawn.classList.add('travelling')
+ const flag=$('ruler').querySelector('.rplayer.active')?.closest('.flag')
+ const bar=$('ruler').querySelector('.progress')
+ const board=document.querySelector('.table')
+ const badge=flag?.querySelector('.rplayer')
+ const rulerWidth=$('ruler').clientWidth
+ const badgeStart=badge?.offsetLeft||0
+ const limits=[badge?.offsetWidth/2,rulerWidth-badge?.offsetWidth/2]
+ const size=pawn.querySelector('img').getBoundingClientRect().height
+ const destination=way(start+d)?.[1]||'Mile '+(start+d)
+ $('plan').innerHTML='<div class="summary" style="grid-row:1/5;align-self:center"><div class="kicker">'+p.name+' · '+d+(d===1?' mile':' miles')+'</div><h2>'+destination+'</h2></div>'
+ $('mat').querySelector('.fat span').textContent='Fatigue · '+p.f+' / 100'
+ const fill=$('mat').querySelector('.bar b')
+ fill.style.width=p.f+'%'
+ fill.style.setProperty('--full',10000/Math.max(1,p.f)+'%')
+ board.inert=freeze=true
+ let frame,then,last=-1
+ const duration=280+d*140
+ // Sample all bends on each one-mile section by distance, not by point count.
+ const length=[0]
+ for(let j=1;j<route.length;j++){
+  const [x,y]=route[j],prev=route[j-1]
+  length[j]=length[j-1]+Math.hypot(x-prev[0],y-prev[1])
+ }
+ const stops=nodes.slice(start,start+d+1).map(i=>length[i-indexAt(start)])
+ let i=1
+ function step(now){
+  then??=now
+  const time=Math.min(1,(now-then)/duration)
+  const progress=d*(time-Math.sin(time*2*Math.PI)*.52/(2*Math.PI))
+  const mile=Math.min(d-1,Math.floor(progress))
+  const pos=stops[mile]+(stops[mile+1]-stops[mile])*(progress-mile)
+  while(i<length.length-1&&length[i]<pos)i++
+  const fraction=(pos-length[i-1])/(length[i]-length[i-1]||1)
+  const [x,y]=route[i-1].map((v,j)=>v+(route[i][j]-v)*fraction)
+  const left=(x-cx)*scale+w/2+offset*Math.max(0,1-progress*3)
+  const top=(y-cy)*scale+h/2-3*Math.sin(Math.PI*progress)**2
+  pawn.style.left=left+'px';pawn.style.top=top+'px'
+  chip.classList.toggle('below',top<size+38||top<h*.21)
+  const n=Math.floor(progress+.00001)
+  if(n!==last){
+   const current=start+n
+   chip.textContent='Mile '+current
+   if(badge)badge.lastChild.textContent=' '+current
+   $('mileage').firstChild.textContent=p.name+' · '+current+' / 96 mi'
+   $('mileage').lastChild.textContent=(96-current)+' miles left'
+   $('mat').querySelector('.identity small').textContent='Mile '+current+' of 96'
+   last=n
+  }
+  if(flag){
+   const x=(start+progress)*rulerWidth/96
+   const gap=clamp(x+badgeStart,...limits)-x
+   flag.style.left=x+'px'
+   badge.style.left=gap+'px'
+   const leader=flag.querySelector('svg')
+   leader.style.left=Math.min(0,gap)+'px'
+   leader.setAttribute('width',Math.abs(gap)+6)
+   leader.firstChild.setAttribute('x1',3+Math.max(0,-gap))
+   leader.firstChild.setAttribute('x2',3+Math.max(0,gap))
+  }
+  if(bar)bar.style.width=(start+progress)*100/96+'%'
+  if(now-then<duration+150)frame=requestAnimationFrame(step)
+  else finishWalk()
+ }
+ finishWalk=()=>{
+  cancelAnimationFrame(frame)
+  finishWalk=null
+  board.inert=freeze=false
+  z=previousZoom
+  presentTurn()
+  if(S.phase==='walk'&&!$('modal').open)notify(me().name+' · Leg '+me().leg)
+ }
+ frame=requestAnimationFrame(step)
+}
+function endMotion(){finishDraw?.();finishWalk?.()}
+window.addEventListener('resize',endMotion,{capture:true})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)endMotion()})
+// Store finished lines, so old turns never depend on the current hand or map.
+function logEntry(p,when,title,result,rows){
+ log.push({day:S.day,walker:p.name,when,title,result,rows})
+}
+const change=(a,b)=>a+' → '+b
+function legStart(p,selected,lamp){
+ const terrain=region(p.m),level=effort(p)
+ const parts=[terrain[1]+' '+signed(terrain[2]),weight(p).toFixed(1)+' kg pack '+signed(pack(p))]
+ for(const k of p.kit)if(k===64||k===55)parts.push(nm(k)+' −2')
+ if(p.leg===5)parts.push('After dark +2 · '+nm(p.kit[lamp])+' used 1 charge')
+ if(p.van)parts.push('Post van allowance included')
+ return {leg:p.leg,selected,packKg:weight(p),effort:level,parts,base:tableCosts[selected-1][level+5],
+  flat:p.flat,modifier:p.flatSource,from:p.f,drink:p.drink>0}
+}
+function recordEvent(p,e,c,protection,applied,updates,group,stopped){
+ const night=e.t===2,a=e.start
+ const result=protection?'Prevented by '+protection:!applied?'Declined':e.gift?e.choice:
+  c.offer?'No equipment left to draw':'Applied'
+ const details=[['Card effect',c.stat,signal(e.t,e.k)==='party'?(coop()?'Party event':'Party card · applies to you alone'):'Personal event'],
+  ['Resolution',result,updates.join(' · ')]]
+ let when='Night',summary=result
+ if(!night){
+  const miles=stopped?0:e.miles
+  when=a?'Leg '+a.leg:'Walk'
+  summary=miles+' mi walked · '+(a?change(a.from,p.f):p.f)+' fatigue'
+  if(protection)summary+=' · Protected'
+  if(a){
+   const costs=[a.selected+' mi at effort '+signed(a.effort)+' = '+a.base+' fatigue']
+   if(a.flat)costs.push((a.modifier||'Overnight effect')+' '+signed(a.flat))
+   if(a.base+a.flat<1)costs.push('Minimum cost 1')
+   if(a.from+e.fee>100)costs.push('Only +'+(100-a.from)+' before reaching 100')
+   if(applied&&c.fat){
+    const paid=Math.min(100,a.from+e.fee),actual=p.f-paid
+    costs.push(c.n+' '+signed(actual)+(actual!==c.fat?(e.exhausted&&c.fat<0?' (already exhausted)':' (limited to '+p.f+')'):''))
+   }
+   details.push(['Effort',signed(a.effort),a.parts.join(' · ')],
+    ['Fatigue',change(a.from,p.f)+' ('+signed(p.f-a.from)+')',costs.join(' · ')])
+   const distance=[a.selected+' mi selected']
+   if(a.drink)distance.push(nm(106)+' −1 mi')
+   if(applied&&c.dist)distance.push(c.n+' '+signed(c.dist)+' mi')
+   if(applied&&a.selected-Number(a.drink)+c.dist<0)distance.push('Minimum distance 0 mi')
+   if(stopped)distance.push('Party exhausted before moving')
+   details.push(['Distance',miles+' mi walked',distance.join(' · ')])
+  }else{
+   // A saved pending draw from before the detailed log has no original pace.
+   details.push(['Pace cost','+'+e.fee+' fatigue','Earlier save · final fatigue '+p.f])
+  }
+  details.push(['Trail','Mile '+change(p.m,p.m+miles),way(p.m+miles)?.[1]])
+ }else if(applied&&c.rest)summary=signed(c.rest)+' rest'
+ logEntry(p,when,c.n,summary,[...details,...group])
+ // Keep the readable rows alongside numeric fields for comparing playtests.
+ const entry=log[log.length-1]
+ entry.cardId=e.k
+ entry.resolution=result
+ if(!night&&a)entry.walk={
+  leg:a.leg,mileBefore:p.m,selectedMiles:a.selected,walkedMiles:stopped?0:e.miles,
+  effort:a.effort,packKg:a.packKg,terrain:region(p.m)[1],paceCost:e.fee,
+  fatigueBefore:a.from,fatigueAfter:p.f,money:S.money?p.cash:null,memories:p.mem
+ }
+}
+function recordCab(p,d,fromCash,lamp){
+ const to=p.m+d,fare=fromCash-p.cash
+ const rows=[['Trail','Mile '+change(p.m,to),way(to)?.[1]],
+  ['Fare','£'+fare,d+' mi × £'+cabRate+' · £'+fromCash+' → £'+p.cash],
+  ['Fatigue',p.f+' unchanged','No day event drawn']]
+ if(lamp)rows.push(['After dark',lamp,'1 charge spent for leg 5'])
+ logEntry(p,'Leg '+p.leg,'Motor cab',d+' mi by cab · £'+fare,rows)
+ log.at(-1).cab={leg:p.leg,mileBefore:p.m,mileAfter:to,miles:d,fare,cashBefore:fromCash,
+  cashAfter:p.cash,fatigue:p.f,light:lamp||null}
+}
+function restChange(p,amount,source){
+ p.extra+=amount
+ if(amount)(p.restEvents??=[]).push(source+' '+signed(amount))
+}
+function recordSleep(p,start){
+ const rest=p.recovery+bonuses(p)+p.extra
+ const parts=[p.bed+' '+p.recovery]
+ for(const k of p.kit)if(D[0][k].bonus)parts.push(nm(k)+' '+signed(D[0][k].bonus))
+ if(p.restEvents?.length)parts.push(...p.restEvents)
+ else if(p.extra)parts.push('Events '+signed(p.extra))
+ const rows=[]
+ const recovering=p.recoveryDay===S.day+1
+ if(p.dayOff||recovering)rows.push(['Recovery',p.dayOff?'Full rest day':'Exhaustion · resume on leg 3 at 20 fatigue','Standard rest modifiers do not apply.'])
+ else rows.push(['Rest',Math.max(0,rest)+' available',parts.join(' · ')+(rest<0?' · Minimum rest 0':'')])
+ rows.push(['Fatigue',p.last+' ('+signed(p.f-start)+')',!p.dayOff&&!recovering&&rest>start?'Fatigue cannot fall below zero.':''])
+ if(p.kit.includes(122))rows.push([nm(122),'+1 memory'])
+ if(p.next)rows.push(['Tomorrow',signed(p.next)+' fatigue per leg',p.nextSource])
+ // Rest is settled only once all outdoor walkers have drawn their cards.
+ const draw=p.wild&&log.findLast(item=>item.day===S.day&&item.walker===p.name&&item.when==='Night')
+ if(draw){
+  draw.result=p.bed+' · '+p.last+' fatigue'+(draw.result.startsWith('Prevented')?' · Protected':'')
+  draw.rows.push(...rows)
+ }else logEntry(p,'Night',p.bed+' · Mile '+p.m,p.last+' fatigue',rows)
+ const night=draw||log[log.length-1]
+ night.sleep={mile:p.m,bed:p.bed,fatigueBefore:start,fatigueAfter:p.f,memories:p.mem,money:S.money?p.cash:null}
+}
+const safeLog=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function journalLine(entry){
+ if(typeof entry==='string')return '<p class="plainLog">'+safeLog(entry)+'</p>'
+ const {day,walker,when,title,result,rows}=entry
+ return '<details class="logPage"><summary><small>Day '+day+' · '+safeLog(when)+' · '+safeLog(walker)+'</small>'+
+  '<b>'+safeLog(title)+'</b><span>'+safeLog(result)+'</span></summary><dl>'+
+  rows.map(([l,r,more])=>'<dt>'+safeLog(l)+'</dt><dd>'+safeLog(r)+'</dd>'+(more?'<dd class="explain">'+safeLog(more)+'</dd>':'')).join('')+
+  '</dl></details>'
+}
+function campLine(p){
+ const item=log.findLast(x=>x.day===S.day&&x.walker===p.name&&x.when==='Night')
+ return item?journalLine({...item,title:p.name+' · Mile '+p.m+' · '+(p.wild?item.title:p.bed)}):
+  fact(p.name+' · '+p.m+' mi · '+p.bed,p.last+' fatigue')
+}
+function journal(){
+ box('Trail log · Day '+S.day,'Logbook',logPanel()+'<section class="logEntries">'+
+  (log.length?lineup([...log].reverse(),journalLine):note('Your first entry will appear when you pack.'))+
+  '</section>'+btn('showPhase()','Back to journey'),'logbook')
+}
 function redraw(){pace=Math.min(limit(me()),Math.max(1,pace));save();render()}
 const alt=(a,t,off=false)=>btn(a,t,'action alt',off?'disabled':''),minor=(a,t)=>btn(a,t,'minor'),note=t=>'<p>'+t+'</p>',bar=(...a)=>'<div class="studioTools">'+a.join('')+'</div>',lineup=(a,f)=>a.map(f).join('')
 const nm=k=>gear[k][0],label=()=>me().name+' · Day '+S.day+' · Mile '+me().m,record=s=>log.push('Day '+S.day+' · '+s)
 function go(phase,id=turn){
- closeBox();S.phase=phase;turn=id;ended=phase=='end';pace=Math.min(4,places.find(w=>w[0]>me().m)?.[0]-me().m||4);focusMap();redraw();showPhase()
+ closeBox();S.phase=phase;turn=id;ended=phase=='end';pace=Math.min(4,places.find(w=>w[0]>me().m)?.[0]-me().m||4)
+ if(freeze)save()
+ else presentTurn()
+}
+function presentTurn(){
+ focusMap();redraw();showPhase()
 }
 function showPhase(){
- const action={home:welcome,draft:draft,morning:packing,event:eventBox,walk:()=>{closeBox();if(!limit(me())&&(leash(me())>0||me().leg>maxlegs(me())))rest()},trade:trade,night:eventBox,summary:summary,end:finish}
+ const action={home:welcome,draft:draft,morning:packing,event:eventBox,walk:walkPrompt,trade:trade,night:eventBox,summary:summary,end:finish}
  action[S.phase]()
+}
+function walkPrompt(){
+ const p=me()
+ closeBox()
+ if(p.shopArrival){
+  delete p.shopArrival
+  save()
+  const stock=p.stock||[]
+  return box(label(),shopIcon+way(p.m)[1]+' · Village shop',
+   (stock.length?lineup(stock,(k,i)=>alt('offerShop('+i+')',nm(k)+' · '+cashText(prices[k]))):note('Sold out.'))+
+   note((S.money?'You have £'+p.cash:'Free supplies')+' · '+p.kit.length+'/8 items. You can post kit home here for free.')+
+   btn('packing()','Pack & shop')+minor('walkPrompt()',(limit(p)||cabLimit(p))?'Back to the trail':'Choose where to sleep'))
+ }
+ if(!limit(p)&&!cabLimit(p)&&(p.f>=100||leash(p)>0||p.leg>maxlegs(p)))rest()
 }
 function welcome(){
  const a=loadGame()
- box('Milngavie to Fort William','West Highland Way','<svg class="summit" viewBox="0 0 100 58"><use href="#crest"/></svg>'+note('96 miles · 7 days · 1–4 walkers')+(a?btn('resume()',(a.phase=='end'?'View result':'Continue')+' · '+modes[a.mode]+' · Day '+a.day):'')+btn('setup()','New journey',a?'action alt':'action')+bar(minor('help()','How to play'),minor('symbolGallery()','Card studio'),minor('legend()','Glyph key')),'startBox')
+ box('Milngavie to Fort William','West Highland Way','<svg class="summit" viewBox="0 0 100 58"><use href="#crest"/></svg>'+note('96 miles · 7 days · 1–4 walkers')+(a?btn('resume()',(a.phase=='end'?'View result':'Continue')+' · '+modes[a.mode]+' · Day '+a.day):'')+btn('setup()','New journey',a?'action alt':'action')+bar(minor('help()','How to play'),minor('symbolGallery()','Card studio'),minor('legend()','Glyph key'))+logPanel(),'startBox')
 }
 function resume(){adopt(loadGame());go(S.phase)}
 function setup(m=0,count=2,money=true){
  const a=loadGame()
  box('New journey','Choose your walk','<div class="bands">'+lineup(modes,(t,i)=>btn('setup('+i+','+count+','+money+')',t,'','aria-pressed="'+(i===m)+'"'))+'</div>'+note(['Reach Fort William by the end of day seven.','Everyone must finish. Share supplies and keep the party within 18 miles.','First to the statue wins. If time runs out, the furthest walker wins.'][m])+(m?'<div class="bands">'+lineup([2,3,4],n=>btn('setup('+m+','+n+','+money+')',n+' walkers','','aria-pressed="'+(count===n)+'"'))+'</div>'+note('Pass the device between walkers.'):'')+alt('setup('+m+','+count+','+!money+')',money?'Budget on · £260 each':'Budget off · free shops and beds')+(a?note('Dealing a new hand replaces the saved journey in this browser.'):'')+btn('start('+m+','+(m?count:1)+','+money+')','Deal equipment')+minor('welcome()','Back'))
 }
-function start(m,n,money=true){adopt(fresh(m,n,money));whole=true;deal(0)}
+function start(m,n,money=true){adopt(fresh(m,n,money));S.startedUTC=new Date().toISOString();whole=true;deal(0)}
 function deal(i){S.hand=S.piles[0].splice(-10);S.selected=[];go('draft',i)}
 function draft(){
  const p=me()
@@ -1471,7 +1973,7 @@ function acceptHand(){
  S.hand=[];S.selected=[];S.shelter=coop()&&!players.some(p=>p.kit.some(k=>k===7||k===13))
  morning()
 }
-function closeShop(p){(p.stock||[]).forEach(recycle);delete p.stock}
+function closeShop(p){delete p.shopArrival;(p.stock||[]).forEach(recycle);delete p.stock}
 function supply(p){
  if(!shopHere(p)||p.stock||p.arrived)return
  p.stock=[]
@@ -1483,7 +1985,12 @@ function supply(p){
 }
 function morning(){
  for(const p of live()){
-  closeShop(p);Object.assign(p,{done:false,leg:1,walked:0,drink:0,flat:p.next,next:0,extra:0,van:0,bed:'',wild:false,dayOff:false,recovery:0,forced:p.skipDay===S.day})
+  const recovering=p.recoveryDay===S.day
+  if(recovering){
+   p.f=20
+   record(p.name+' slept through legs 1 and 2 after exhaustion. Resumes on leg 3 with 20 fatigue.')
+  }
+  closeShop(p);Object.assign(p,{done:false,leg:recovering?3:1,sleepIn:recovering?2:0,walked:0,drink:0,flat:p.next,flatSource:p.nextSource,next:0,nextSource:'',extra:0,restEvents:[],van:0,bed:'',wild:false,dayOff:false,recovery:0})
   supply(p)
  }
  go('morning',live()[0].id)
@@ -1491,26 +1998,26 @@ function morning(){
 function ready(){
  let next=live().find(p=>p.id>turn)
  if(next)return go('morning',next.id)
- go('walk',live()[0].id)
+ nextTurn(players.length-1)
 }
 const info=p=>(p.flat?note(signed(p.flat)+' fatigue per leg today.'):'')+(p.drink?note('Whisky · one mile less for '+p.drink+' more walk'+(p.drink===1?'':'s')+'.'):'')+(p.van?note('Post van · 4 kg lighter today.'):'')
 function packing(){
  if(!['morning','walk'].includes(S.phase))return showPhase()
  const p=me(),am=S.phase=='morning',shop=shopHere(p)
  let choices=(a,act)=>'<div class="stock">'+lineup(a,(k,i)=>btn(act+'('+i+')',faceCard(0,k,act=='detail'?{charges:p.uses[i]}:null),'choice','aria-label="'+nm(k)+'"'))+'</div>'
- box(label(),am?'Morning in '+(way(p.m)?.[1]||'camp'):'Backpack',fact(p.kit.length+' of 8 · '+weight(p).toFixed(1)+' kg',S.money?'£'+p.cash:'Free supplies')+info(p)+(p.forced?note('Exhausted yesterday. Choose a bed for your recovery day.'):'')+(p.kit.length?choices(p.kit,'detail'):note('Your pack is empty.'))+(shop?'<h3>Village shop</h3>'+((p.stock||[]).length?choices(p.stock,'offerShop'):note('Sold out.'))+note('Choose an item to inspect it. Post packed items home for free.'):'')+(coop()&&am?note('Select a packed item to pass it to another walker.'):'')+(coop()&&S.money?minor('purses()','Share money'):'')+btn(am?'ready()':'closeBox()',am?(live().some(r=>r.id>turn)?'Next walker':'Begin the day'):'Back to the trail'),'packBox')
+ box(label(),am?'Morning in '+(way(p.m)?.[1]||'camp'):'Backpack',fact(p.kit.length+' of 8 · '+weight(p).toFixed(1)+' kg',S.money?'£'+p.cash:'Free supplies')+info(p)+(am&&p.recoveryDay===S.day?note('You sleep through legs 1 and 2. Start on leg 3 with 20 fatigue.'):'')+(p.kit.length?choices(p.kit,'detail'):note('Your pack is empty.'))+(shop?'<h3>'+shopIcon+'Village shop</h3>'+((p.stock||[]).length?choices(p.stock,'offerShop'):note('Sold out.'))+note('Choose an item to inspect it. Post packed items home for free.'):'')+(coop()&&am?note('Select a packed item to pass it to another walker.'):'')+(coop()&&S.money?minor('purses()','Share money'):'')+btn(am?'ready()':'walkPrompt()',am?(live().some(r=>r.id>turn)?'Next walker':'Begin the day'):(limit(p)||cabLimit(p))?'Back to the trail':'Choose where to sleep'),'packBox')
 }
 function offerShop(i){
  const p=me(),k=p.stock[i]
- cardDialog('Village shop · '+cashText(p.cash),faceCard(0,k),kitText(k)+alt('buy('+i+')',!canTake(p,k)?'No room or already packed':!afford(p,prices[k])?'Too expensive':'Buy · '+cashText(prices[k]),!canTake(p,k)||!afford(p,prices[k]))+minor('packing()','Back to shop'))
+ cardDialog('Village shop · '+cashText(p.cash),faceCard(0,k),kitText(k)+alt('buy('+i+')',packBlock(p,k)||(!afford(p,prices[k])?'Too expensive':'Buy · '+cashText(prices[k])),!canTake(p,k)||!afford(p,prices[k]))+minor('packing()','Back to shop'))
 }
-function buy(i){const p=me(),k=p.stock[i];if(!canTake(p,k)||!afford(p,prices[k]))return;bill(p,prices[k]);take(p,k);p.stock.splice(i,1);record(p.name+' bought '+nm(k)+'.');redraw();packing()}
+function buy(i){const p=me(),k=p.stock[i];if(!canTake(p,k)||!afford(p,prices[k]))return;bill(p,prices[k]);take(p,k);p.stock.splice(i,1);record(p.name+' bought '+nm(k)+' · '+cashText(prices[k])+'.');redraw();packing()}
 function detail(i,id=turn){
  const p=players[id],k=p.kit[i],u=p.uses[i],use=[100,104,106,120].includes(k),ferry=k===126
  const active=p===me()&&['walk','morning'].includes(S.phase)
  let a=note(gear[k][3])+(u?fact('Uses left',u+' / '+D[0][k].uses):'')
  if(active){
-  if(use||ferry)a+=alt('useItem('+i+')',ferry?'Take the ferry':k===106?'Drink · −14 fatigue':D[0][k].stat,S.phase!='walk'||p.forced||(ferry?!canFerry(p):!p.f||p.f>=100))
+  if(use||ferry)a+=alt('useItem('+i+')',ferry?'Take the ferry':k===106?'Drink · −14 fatigue':D[0][k].stat,S.phase!='walk'||(ferry?!canFerry(p):!p.f||p.f>=100))
   if(shopHere(p))a+=minor('post('+i+')','Post it home')
   if(coop()&&S.phase=='morning')a+=lineup(live().filter(r=>r!==p),r=>alt('give('+i+','+r.id+')','Give to '+r.name,!canTake(r,k)))
   a+=btn('packing()','Back to pack')
@@ -1533,30 +2040,80 @@ function transfer(a,b){
 const canFerry=p=>p.m>=19&&p.m<34&&p.leg<=4&&leash(p)>=4
 function useItem(i){
  const p=me(),k=p.kit[i]
- if(k==126){if(!canFerry(p))return;spend(p,i);record(p.name+' took the ferry.');return moveBy(4)}
+ if(k==126){if(!canFerry(p))return;spend(p,i);logEntry(p,'Leg '+p.leg,nm(k),'4 mi · '+p.f+' fatigue',[['Trail','Mile '+change(p.m,p.m+4)],['Fatigue','No change','Ferry crossing · no event']]);return moveBy(4)}
  const old=p.f;p.f=Math.max(0,old-({100:7,104:9,106:14,120:7})[k]);if(k==106)p.drink+=2
- spend(p,i);record(p.name+' used '+nm(k)+'.');closeBox();redraw();notify('Recovered '+(old-p.f)+' fatigue')
+ spend(p,i);logEntry(p,'Leg '+p.leg,nm(k),change(old,p.f)+' fatigue',[['Recovery',old-p.f+' fatigue',k===106?'−1 mi on each of the next two walks today.':'']]);closeBox();redraw();notify('Recovered '+(old-p.f)+' fatigue')
 }
 function effortBox(){
  const p=me()
  box('Pace guide','Effort '+signed(effort(p)),fact(region(p.m)[1],signed(region(p.m)[2]))+fact(weight(p).toFixed(1)+' kg',signed(pack(p)))+lineup(p.kit.filter(k=>[64,55].includes(k)),k=>fact(nm(k),'−2'))+(p.leg===5?fact('After dark','+2'):'')+info(p)+(coop()?fact('Party drag',dragCost()+' mi')+fact('Room on the leash',leash(p)+' mi'):'')+note('The lower number at each pace is fatigue. Pay it before the event, even if the event shortens the walk.')+ok())
 }
 function sit(){const p=me();if(leash(p)>0)return;p.leg++;record(p.name+' sat out a leg.');nextTurn()}
+function cabBox(){
+ const p=me(),max=cabLimit(p)
+ if(!max||freeze)return
+ const lights=p.leg===5?'<label for="cabLight">Spend one charge for leg 5</label><select id="cabLight">'+
+  lineup(p.kit,(k,i)=>light(k)?'<option value="'+i+'">'+nm(k)+' · '+p.uses[i]+' left</option>':'')+'</select>':''
+ const distances=Array.from({length:max},(_,i)=>{
+  const d=i+1,m=p.m+d
+  return '<option value="'+d+'">'+d+(d===1?' mile':' miles')+' · '+(way(m)?.[1]||'Mile '+m)+'</option>'
+ }).join('')
+ box(label()+' · Leg '+p.leg,'Ring for a Motor Cab',
+  note('£'+cabRate+' per mile. Take a cab instead of walking this leg. No day card, no added fatigue.')+
+  '<div class="cabRoute">'+btn('setFare(-1)','−','','aria-label="One mile less"')+
+  '<select id="cabDistance" aria-label="Cab distance and destination" onchange="setFare()">'+distances+'</select>'+
+  btn('setFare(1)','+','','aria-label="One mile more"')+'</div>'+
+  '<div id="cabQuote" aria-live="polite"></div>'+lights+
+  btn('takeCab()','','action payFare')+
+  minor('closeBox()','Back to the trail'),'cabFare')
+ setFare()
+}
+function setFare(step=0){
+ const p=me(),choice=$('cabDistance'),max=cabLimit(p)
+ if(!choice||!max)return
+ const d=clamp(+choice.value+step,1,max),m=p.m+d,fare=d*cabRate,left=p.cash-fare
+ choice.value=d
+ choice.previousElementSibling.disabled=d===1
+ choice.nextElementSibling.disabled=d===max
+ const beds=options(p,m).filter(o=>o[2])
+ const warning=beds.length&&!beds.some(o=>o[2]<=left)
+ const facilities=m===96?'Arrive at Fort William':beds.length?beds.map(([n,,c])=>n+' £'+c).join(' · '):'No paid beds or pitches'
+ $('cabQuote').innerHTML='<div class="meter">'+[['Purse',p.cash],['Fare',fare],['Left',left]].map(
+  ([n,v])=>'<div><small>'+n+'</small><b>£'+v+'</b></div>').join('')+'</div>'+
+  fact('Mile '+p.m+' → '+m,facilities)+(warning?'<p class="cabWarning">Your balance won’t cover lodging here.</p>':'')
+ $('content').querySelector('.payFare').innerHTML=ic('cab')+' Pay £'+fare+' and ride'
+}
+function takeCab(d=Number($('cabDistance')?.value)){
+ const p=me()
+ if(freeze||!Number.isInteger(d)||d<1||d>cabLimit(p))return
+ const before=p.cash
+ let lamp=''
+ if(p.leg===5){
+  const i=Number($('cabLight')?.value)
+  if(!light(p.kit[i])||!p.uses[i])return
+  lamp=nm(p.kit[i]);spend(p,i)
+ }
+ bill(p,d*cabRate)
+ recordCab(p,d,before,lamp)
+ walkAnimation(p,d)
+ moveBy(d)
+}
 function commit(lamp=-1){
  const p=me()
- if(S.phase!='walk'||pace<1||pace>limit(p)||p.forced)return
+ if(S.phase!='walk'||pace<1||pace>limit(p))return
  const fee=cost(pace)
  if(p.leg===5){
   if(lamp<0)return box('After dark','Choose a light',note('The fifth leg adds two effort. Spend one charge to walk.')+lineup(p.kit,(k,i)=>light(k)?alt('commit('+i+')',nm(k)+' · '+p.uses[i]+' left'):'')+minor('rest()','Stop instead'))
   if(!light(p.kit[lamp]))return
-  spend(p,lamp)
  }
+ const start=legStart(p,pace,lamp)
+ if(p.leg===5)spend(p,lamp)
  p.f=Math.min(100,p.f+fee)
  const miles=pace-Number(p.drink>0)
  p.drink=Math.max(0,p.drink-1)
- S.event={t:1,k:draw(1),miles,fee,exhausted:p.f===100}
+ S.event={t:1,k:draw(1),start,miles,fee,exhausted:p.f===100}
  if(D[1][S.event.k].offer)S.event.gift=draw(0)
- go('event')
+ go('event');dealAnimation(1)
 }
 function shields(p,e){
  const a=p.kit.map((k,i)=>matches(e.t,e.k,k)?i:-1).filter(i=>i>=0)
@@ -1571,46 +2128,86 @@ function eventBox(){
  const auto=free??(night?paid[0]:undefined),blocked=auto!==undefined
  let html=blocked?'<div class="effect matched">Protected by '+nm(p.kit[auto])+(p.uses[auto]?' · 1 use':'')+'<br><s>'+c.stat+'</s></div>':'<div class="effect '+(c.fortune?'':'bad')+'">'+c.stat+'</div>'
  if(!night)html+=fact('Pace cost','+'+e.fee+' fatigue')+fact('Walk without extra kit',Math.max(0,e.miles+(blocked?0:c.dist))+' mi')
- if(e.exhausted)html+=note('You reached 100 before the event. Tomorrow is a recovery day.')
+ if(e.exhausted)html+=note('You reached 100 before the event. This is your last leg today.')
  if(c.flat&&!blocked)html+=note(signed(c.flat)+' fatigue per leg tomorrow.')
  html+=lineup(others(e),r=>fact(r.name,shields(r,e).free!==undefined?'Protected':night?signed(c.rest)+' rest':signed(Math.trunc(c.fat/2))+' fatigue'))
- if(e.gift)html+=fact('Offered',nm(e.gift))+alt('resolveEvent(-1,true)','Pack it',!canTake(p,e.gift))
+ const blockedGift=e.gift&&packBlock(p,e.gift)
+ if(e.gift)html+=fact('Offered',nm(e.gift))+(blockedGift?note(blockedGift+' · You cannot take this item.'):alt('resolveEvent(-1,true)','Pack it'))
  if(!blocked&&!night)html+=lineup(paid,i=>alt('resolveEvent('+i+')','Use '+nm(p.kit[i])+' · '+p.uses[i]+' left'))
  const cake=e.t===1&&e.k===132
  if(cake)html+=alt('resolveEvent(-1,true)',S.money?'Pay £2 and recover 5':'Recover 5',!afford(p,2))
- html+=btn('resolveEvent()',cake||e.gift?'Decline':blocked?'Continue':paid.length?'Take the effect':'Resolve event')
+ html+=btn('resolveEvent()',blockedGift?'Continue':cake||e.gift?'Decline':blocked?'Continue':paid.length?'Take the effect':'Resolve event')
  cardDialog((night?'Night':'Day')+' · '+label(),faceCard(e.t,e.k),html,true)
 }
 function resolveEvent(i=-1,accept=false){
+ if(!S.event)return
  const e=S.event,p=me(),c=D[e.t][e.k],night=e.t===2,{free,paid}=shields(p,e)
  const use=free??(night?paid[0]:paid.includes(i)?i:undefined)
- const protectedNow=use!==undefined
- let msg=c.n+(protectedNow?' · blocked by '+nm(p.kit[use]):'')
- if(protectedNow&&p.uses[use])spend(p,use)
- if(!protectedNow&&(!(e.t===1&&e.k===132)||accept&&afford(p,2))){
-  p.f=clamp(p.f+c.fat,0,100);p.mem+=c.mem;p.extra+=c.rest;p.next+=c.flat;bill(p,-c.cash)
-  if(c.skip&&p.leg<4)p.leg++
-  if(c.van)p.van=4
-  if(c.lose&&p.kit.length){const lost=remove(p,rndIndex(p.kit));msg+=' · lost '+nm(lost);notify('Lost '+nm(lost))}
+ const updates=[],group=[]
+ const protection=use===undefined?'':nm(p.kit[use])
+ if(protection&&p.uses[use]){
+  updates.push('1 use spent · '+(p.uses[use]-1)+' left')
+  spend(p,use)
+ }
+ const cake=e.t===1&&e.k===132
+ const applied=!protection&&(!cake||accept&&afford(p,2))
+ if(applied){
+  const cash=p.cash
+  p.f=clamp(p.f+c.fat,0,100);p.mem+=c.mem;restChange(p,c.rest,c.n);p.next+=c.flat;bill(p,-c.cash)
+  if(c.flat){
+   p.nextSource=c.n
+   updates.push(signed(c.flat)+' fatigue per leg tomorrow')
+  }
+  if(c.cash)updates.push(S.money?'£'+cash+' → £'+p.cash:'Budget off · no money changed')
+  if(c.mem)updates.push(signed(c.mem)+' '+(c.mem===1?'memory':'memories')+' · '+p.mem+' total')
+  if(c.rest)updates.push(signed(c.rest)+' rest tonight')
+  if(c.skip){
+   if(p.leg<4){p.leg++;updates.push('Skipped leg '+p.leg)}
+   else updates.push('No daylight legs left to skip')
+  }
+  if(c.van){
+   const old=weight(p);p.van=4
+   updates.push('Pack weight '+change(old.toFixed(1),weight(p).toFixed(1))+' kg today')
+  }
+  if(c.lose){
+   if(p.kit.length){const lost=remove(p,rndIndex(p.kit));updates.push('Lost '+nm(lost));notify('Lost '+nm(lost))}
+   else updates.push('Empty pack · no item lost')
+  }
   if(!night)e.miles=Math.max(0,e.miles+c.dist)
  }
- if(e.gift){if(accept&&canTake(p,e.gift)){take(p,e.gift);msg+=' · received '+nm(e.gift)}else recycle(e.gift)}
- for(const r of others(e))if(shields(r,e).free===undefined){
-  if(night)r.extra+=c.rest
-  else r.f=clamp(r.f+Math.trunc(c.fat/2),0,100)
+ if(e.gift){
+  if(accept&&canTake(p,e.gift)){take(p,e.gift);e.choice='Packed '+nm(e.gift)}
+  else{
+   const reason=packBlock(p,e.gift)
+   e.choice=(reason?reason+' · Could not take ':'Declined ')+nm(e.gift)
+   recycle(e.gift)
+  }
  }
- record(p.name+' · '+msg+'.')
+ for(const r of others(e)){
+  const shield=shields(r,e).free
+  if(shield!==undefined)group.push([r.name,'Prevented by '+nm(r.kit[shield])])
+  else if(night){
+   restChange(r,c.rest,c.n+' ('+p.name+')')
+   group.push([r.name,signed(c.rest)+' rest'])
+  }else{
+   const before=r.f
+   r.f=clamp(r.f+Math.trunc(c.fat/2),0,100)
+   group.push([r.name,change(before,r.f)+' fatigue','Party share '+signed(Math.trunc(c.fat/2))+' · actual '+signed(r.f-before)])
+  }
+ }
+ const exhausted=!night&&coop()&&live().find(r=>r.f>=100)
+ if(!exhausted&&e.exhausted)p.f=100
+ recordEvent(p,e,c,protection,applied,updates,group,!!exhausted)
  delete S.event
  if(night)return nextNight()
- if(coop()&&live().some(r=>r.f>=100))return endGame('Exhaustion · '+live().find(r=>r.f>=100).name)
- if(e.exhausted)p.f=100
+ if(exhausted)return endGame('Exhaustion · '+exhausted.name)
+ walkAnimation(p,e.miles)
  moveBy(e.miles)
 }
 function moveBy(d){
  const p=me()
  if(d)closeShop(p)
  p.m+=d;p.leg++;p.walked++
- record(p.name+' walked '+d+' mi to '+(way(p.m)?.[1]||'mile '+p.m)+' · '+p.f+' fatigue.')
  if(p.m>=96){
   p.arrived=S.day;p.done=true;p.bed='Fort William'
   if(!coop()||!live().length)return endGame(coop()?'Everyone made it':p.name+' reached Fort William')
@@ -1620,14 +2217,23 @@ function moveBy(d){
   return nextTurn()
  }
  supply(p)
- if(p.f>=100){p.skipDay=S.day+1;record(p.name+' reached exhaustion.')}
- if(p.leg>maxlegs(p)||p.f>=100){go('walk');return rest()}
+ if(d&&shopHere(p)){
+  p.shopArrival=true
+  logEntry(p,'Village shop',way(p.m)[1],'Mile '+p.m+' · '+p.stock.length+' items',p.stock.map(k=>[nm(k),cashText(prices[k])]))
+ }
+ if(p.f>=100){
+  if(S.day<7)p.recoveryDay=S.day+1
+  record(p.name+' reached exhaustion.'+(S.day<7?' Miss the first two legs tomorrow.':''))
+ }
+ if(p.leg>maxlegs(p)||p.f>=100)return go('walk')
  nextTurn()
 }
-function nextTurn(){
- for(let i=1;i<=players.length;i++){
-  const p=players[(turn+i)%players.length]
-  if(!p.done){go('walk',p.id);if(p.forced)rest();else if(!$('modal').open)notify(p.name+' · Leg '+p.leg);return}
+function nextTurn(after=turn){
+ // Give each walker a turn in order, even when everyone sleeps in.
+ for(let i=1;i<=3*players.length;i++){
+  const p=players[(after+i)%players.length]
+  if(!p.done&&p.sleepIn>0){p.sleepIn--;continue}
+  if(!p.done){go('walk',p.id);if(!freeze&&!$('modal').open)notify(p.name+' · Leg '+p.leg);return}
  }
  if(mode===2&&trades().length)return go('trade',0)
  nights()
@@ -1636,21 +2242,23 @@ const bonuses=p=>p.kit.reduce((a,k)=>a+D[0][k].bonus,0)
 function rest(){
  const p=me()
  if(S.phase!='walk')return
- box(label(),p.forced?'Recovery day':p.f===100?'Exhausted':'Where will you sleep?',note((way(p.m)?.[1]||region(p.m)[1])+' · '+p.f+' fatigue'+(S.money?' · £'+p.cash:''))+
- (p.forced?note('A hostel clears your fatigue. Anywhere else you return with 20.'):p.f===100?note('Tomorrow is a compulsory recovery day.'):note('Wild camps and bivvies draw a night event. Rest shown includes your kit.'))+
- lineup(options(p),([n,r,c],i)=>alt('sleepAt('+i+')',n+(c&&S.money?' · £'+c:'')+' · '+(p.forced?(n==='Hostel'?0:20)+' left':(r+bonuses(p)+p.extra)+' rest'),!afford(p,c)))+
- (!p.walked&&!p.forced?btn('sleepAt(-1)','Rest day · clear all fatigue'):'')+
+ const recovering=p.recoveryDay===S.day+1
+ box(label(),p.f===100?'Exhausted':'Where will you sleep?',note((way(p.m)?.[1]||region(p.m)[1])+' · '+p.f+' fatigue'+(S.money?' · £'+p.cash:''))+
+ (recovering?note('Sleep through the first two legs tomorrow. You resume at 20 fatigue wherever you sleep. Only wild camps and bivvies draw a night event.'):note('Wild camps and bivvies draw a night event. Rest shown includes your kit.'))+
+ lineup(options(p),([n,r,c],i)=>alt('sleepAt('+i+')',n+(c&&S.money?' · £'+c:'')+' · '+(recovering?'20 fatigue on waking':(r+bonuses(p)+p.extra)+' rest'),!afford(p,c)))+
+ (!p.walked?btn('sleepAt(-1)','Rest day · clear all fatigue'):'')+
  (coop()&&S.money?minor('purses()','Share money'):'')+minor('packing()',shopHere(p)?'Pack & shop':'Backpack'))
 }
 function sleepAt(i){
  const p=me()
+ const paidBefore=p.cash
  if(i===-1){p.bed='Rest day';p.dayOff=true}
  else{
   const [name,r,c]=options(p)[i]
   if(!afford(p,c))return
   bill(p,c);p.recovery=r;p.bed=name;p.wild=!c
  }
- p.done=true;closeShop(p);record(p.name+' · '+p.bed+' at mile '+p.m+'.');nextTurn()
+ p.done=true;closeShop(p);record(p.name+' · '+p.bed+' at mile '+p.m+(paidBefore>p.cash?' · £'+(paidBefore-p.cash):'')+'.');nextTurn()
 }
 function trades(){
  let a=[]
@@ -1668,7 +2276,7 @@ function offerTrade(a,i,b,k){
 function sell(a,i,b,k){
  if(trades().some(o=>o.join()===[a,i,b,k].join())){
   shiftItem(players[a],i,players[b]);bill(players[a],-prices[k]);bill(players[b],prices[k])
-  record(players[a].name+' sold '+nm(k)+' to '+players[b].name+'.')
+  record(players[a].name+' sold '+nm(k)+' to '+players[b].name+' · '+cashText(prices[k])+'.')
   redraw()
  }
  trade()
@@ -1677,13 +2285,13 @@ function nights(){
  S.queue=live().filter(p=>p.wild).map(p=>p.id);nextNight()
 }
 function nextNight(){
- if(S.queue.length){S.event={t:2,k:draw(2)};return go('night',S.queue.shift())}
+ if(S.queue.length){S.event={t:2,k:draw(2)};go('night',S.queue.shift());return dealAnimation(2)}
  for(const p of live()){
   const start=p.f
-  p.f=p.dayOff?0:p.forced?(p.bed==='Hostel'?0:20):Math.max(0,p.f-Math.max(0,p.recovery+bonuses(p)+p.extra))
+  p.f=p.dayOff?0:p.recoveryDay===S.day+1?20:Math.max(0,p.f-Math.max(0,p.recovery+bonuses(p)+p.extra))
   if(p.kit.includes(122))p.mem++
   p.last=start+' → '+p.f
-  record(p.name+' · '+p.bed+' · fatigue '+p.last+'.')
+  recordSleep(p,start)
  }
  if(S.day>=7){
   const best=Math.max(...players.map(p=>p.m)),winners=players.filter(p=>p.m===best)
@@ -1692,29 +2300,33 @@ function nextNight(){
  go('summary',live()[0].id)
 }
 function summary(){
- box('Day '+S.day+' · Nightfall','Camp log',lineup(live(),p=>fact(p.name+' · '+p.m+' mi · '+p.bed,p.last+' fatigue')+(p.next?note(p.name+' · '+signed(p.next)+' per leg tomorrow'):'')+(p.skipDay===S.day+1?note(p.name+' must rest tomorrow.'):''))
- +btn('S.day++;morning()','Begin day '+(S.day+1))+minor('journal()','Logbook'))
+ box('Day '+S.day+' · Nightfall','Camp log','<section class="logEntries">'+lineup(live(),p=>campLine(p)+(p.next?note(p.name+' · '+signed(p.next)+' per leg tomorrow'):'')+(p.recoveryDay===S.day+1?note(p.name+' resumes tomorrow on leg 3 with 20 fatigue.'):''))
+ +'</section>'+btn('S.day++;morning()','Begin day '+(S.day+1))+minor('journal()','Logbook'))
 }
-function endGame(text){S.result=text;record(text);go('end')}
+function endGame(text){
+ S.result=text;record(text);go('end')
+ if(autoDownload&&!logFolder)downloadLog()
+}
 function finish(){
- box(modes[mode]+' · Day '+S.day,S.result,lineup(players,p=>'<h3>'+p.name+' · '+p.m+' mi</h3>'+fact(p.arrived?'Arrived on day '+p.arrived:96-p.m+' mi remaining',p.f+' fatigue')+fact(weight(p).toFixed(1)+' kg',p.mem+' memories'))+btn('setup()','New journey')+bar(minor('journal()','Logbook'),minor('closeBox()','View map')))
+ box(modes[mode]+' · Day '+S.day,S.result,lineup(players,p=>'<h3>'+p.name+' · '+p.m+' mi</h3>'+fact(p.arrived?'Arrived on day '+p.arrived:96-p.m+' mi remaining',p.f+' fatigue')+fact(weight(p).toFixed(1)+' kg',p.mem+' memories'))+btn('setup()','New journey')+bar(minor('journal()','Logbook'),minor('closeBox()','View map'))+logPanel())
 }
 function menu(){
  box('West Highland Way · '+modes[mode],'Table menu',btn('showPhase()','Back to journey')+alt('help()','How to play')+alt('symbolGallery()','Card studio')+alt('allPlaces()','Explore the route')+alt('party()','Inspect walkers')+(coop()&&S.money?alt('purses()','Share money'):'')+bar(minor('setup()','New game'),minor('credits()','Map credits'))+note(S.noSave?'Saving unavailable in this browser.':S.phase=='home'?'Choose New game to begin.':'Journey saved locally in this browser.'))
 }
 function browse(n){symbolGallery(n+1)}
-function journal(){box('Trail log · Day '+S.day,'Logbook','<div class="list">'+lineup([...log].reverse(),t=>'<div>'+t+'</div>')+'</div>'+btn('showPhase()','Back to journey'))}
 function help(){
  box('Field guide','Seven days on the Way','<div class="list">'+[
  '<b>The goal.</b> Walk from Milngavie to Fort William, 96 miles in seven days. In a race, the first home wins. At the deadline the lead is enough. In cooperative play everyone must finish.',
- '<b>Pack.</b> Pick up to five of your ten free cards. Keep up to eight later. Tap a card for details or use Pack & shop in villages to buy or post things home. Only consumables can repeat.',
+ '<b>Pack.</b> Pick up to five of your ten free cards. Keep up to eight later. The striped awning '+shopIcon+' marks a shop. Land there to buy or post items home. Standalone hostels have no shop. Only consumables can repeat.',
  '<b>Walk.</b> Take turns, up to four walks per day. Choose miles above the small fatigue cost. The starting terrain, weight, plimsolls and sticks affect effort. A charged light buys one extra leg at +2 effort. Tap Effort for details.',
+ '<b>Motor cab.</b> With the budget on, choose Cab before drawing a day card. Pay £50 per mile to ride instead of walking one leg. No fatigue or day event. You can ride again, visit a shop, or reach the finish. You still need a light charge for leg five and must respect the cooperative 18-mile limit.',
  '<b>Events.</b> Pay the cost, draw a card, then move. Match any lower symbol to block the whole event. Check the sun or moon on your gear. Permanent kit works automatically. By day you choose whether to spend a charge. At night the game spends it for you. The clover marks good fortune.',
  '<b>Stop.</b> Land exactly on a hostel (£32, 75 rest) or pitch (£11, 65). Camping wild or bivvying is free but draws a night event. A whole rest day before walking resets fatigue. The folding camera earns one memory each night.',
- '<b>Exhaustion.</b> Reaching 100 costs the rest of the day and tomorrow. A hostel on the lost day clears fatigue, otherwise return at 20. In cooperative play exhaustion ends the game.',
+ '<b>Exhaustion.</b> In solo and race, the longest pace allowed is the first that costs enough to reach 100. At 100, finish the leg and stop. Sleep through legs 1 and 2 tomorrow and resume at 20 fatigue, even in a hostel. In cooperative play, exhausting paces are unavailable and exhaustion from an event ends the game.',
  '<b>Cooperative play.</b> Stay within 18 miles of the last walker. At 60 or 80 fatigue the party loses one or two miles of maximum pace. Party day cards give others half fatigue rounded towards zero. Only outdoor sleepers share party night effects. Bystanders use permanent kit only. Give equipment in the morning and share cash throughout the day.',
  '<b>Race.</b> All events are personal. Trade in the evening within one mile, at the printed price. The buyer must accept. Part-used items cannot be sold.',
- '<b>The table.</b> Zoom or drag the map. Tap the day or night deck to browse. Open the menu to return to a pending turn. This device keeps one local journey when browser storage is available.'
+ '<b>The table.</b> Zoom or drag the map. Tap the day or night deck to browse. Open the menu to return to a pending turn. This device keeps one local journey when browser storage is available.',
+ '<b>Trail logs.</b> Use Logbook to download a JSON file with your progress and all entries so far. Local games download it at the finish by default. Where supported, choose a dedicated log folder to save after each turn instead. A new game gets a new file. Choose the folder again after reopening the page. Nothing is uploaded.'
  ].map(t=>'<div>'+t+'</div>').join('')+'</div>'+btn('showPhase()','Back to journey')+minor('legend()','Glyph key'),'guide')
 }
 adopt(fresh(0,1));S.phase='home';redraw();welcome()
